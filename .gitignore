@@ -1,0 +1,17 @@
+# Retrieved papers (large, local-only)
+papers/
+!papers/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Config with real credentials
+config.local.yaml
+
+# Node.js (legacy)
+node_modules/
+pdfs/
+manifest.json

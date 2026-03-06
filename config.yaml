@@ -1,0 +1,23 @@
+# retriever.py configuration
+# Environment variables are interpolated: ${VAR_NAME}
+
+queue_file: ./BIBLIOGRAPHY-WORKING.md
+papers_dir: ./papers
+
+# API credentials (read from environment variables)
+ncbi_api_key: ${NCBI_API_KEY}
+unpaywall_email: ${UNPAYWALL_EMAIL}
+
+# Institutional proxy (used for Stage 2 handoff manifest only)
+ezproxy_prefix: "https://libproxy.ohsu.edu/login?url="
+
+# Polite contact email for API User-Agent headers
+user_agent: "research-retriever/1.0 (mailto:${UNPAYWALL_EMAIL})"
+
+# Rate limits (requests per second per source)
+rate_limits:
+  ncbi: 10          # 10/sec with API key, 3/sec without
+  unpaywall: 2
+  crossref: 5       # conservative (polite pool allows 50)
+  semantic_scholar: 1
+  europmc: 3
